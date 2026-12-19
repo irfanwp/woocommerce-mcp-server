@@ -28,3 +28,31 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  integration:
+    name: End-to-end tests against a local WooCommerce store
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          # The WordPress Playground CLI needs a recent Node 24.
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start the demo store
+        run: |
+          npm run store > store.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl -fsS "http://127.0.0.1:9400/wp-json/?_fields=description" 2>/dev/null | grep -q "Demo store:"; then
+              echo "Store is ready"; exit 0
+            fi
+            sleep 5
+          done
+          echo "Store did not start in time"; cat store.log; exit 1
+      - run: npm run test:integration
+      - name: Show the store log on failure
+        if: failure()
+        run: cat store.log || true
