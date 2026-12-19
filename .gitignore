@@ -1,0 +1,24 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# local settings and secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+logs/
+
+# local test store data
+dev/wordpress/
+.playground/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
