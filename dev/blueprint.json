@@ -1,0 +1,23 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "woocommerce-mcp-server demo store",
+    "author": "irfanwp",
+    "description": "WooCommerce with made-up products, customers and orders for local development and tests."
+  },
+  "landingPage": "/wp-admin/",
+  "login": false,
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "plugins": ["woocommerce"],
+  "steps": [
+    {
+      "step": "defineWpConfigConsts",
+      "consts": {
+        "WP_ENVIRONMENT_TYPE": "local"
+      }
+    }
+  ]
+}
