@@ -56,6 +56,8 @@ describe('loadConfig', () => {
 
   it('rejects a missing or invalid URL', () => {
     expect(() => loadConfig({})).toThrow(ConfigError);
+    expect(() => loadConfig({})).toThrow(/WOO_URL is required \(your store address/);
+    expect(() => loadConfig({ WOO_URL: '  ' })).toThrow(/WOO_URL is required/);
     expect(() => loadConfig({ ...base, WOO_URL: 'not a url' })).toThrow(/not a valid URL/);
     expect(() => loadConfig({ ...base, WOO_URL: 'ftp://example.com' })).toThrow(/https/);
   });

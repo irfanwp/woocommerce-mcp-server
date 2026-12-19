@@ -24,11 +24,10 @@ const flag = z
   .optional()
   .transform((value) => value === 'true' || value === '1' || value === 'yes');
 
+const WOO_URL_REQUIRED = 'WOO_URL is required (your store address, e.g. https://shop.example.com)';
+
 const EnvSchema = z.object({
-  WOO_URL: z
-    .string()
-    .trim()
-    .min(1, 'WOO_URL is required (your store address, e.g. https://shop.example.com)'),
+  WOO_URL: z.string({ error: WOO_URL_REQUIRED }).trim().min(1, WOO_URL_REQUIRED),
   WOO_CONSUMER_KEY: z.string().trim().optional(),
   WOO_CONSUMER_SECRET: z.string().trim().optional(),
   WOO_USERNAME: z.string().trim().optional(),
