@@ -70,7 +70,10 @@ describe.skipIf(!configured)('against the live demo store', () => {
     expect(overview.name).toBe('Sample Supply Co. (demo store)');
     expect(overview.currency).toBe('USD');
     expect(overview.woocommerce_version).toMatch(/^\d+\.\d+/);
-    const orderTotal = Object.values(overview.orders as Record<string, number>).reduce((a, b) => a + b, 0);
+    const orderTotal = Object.values(overview.orders as Record<string, number>).reduce(
+      (a, b) => a + b,
+      0,
+    );
     expect(orderTotal).toBe(42);
   });
 
@@ -137,7 +140,9 @@ describe.skipIf(!configured)('against the live demo store', () => {
     try {
       const result = await wrong.callTool({ name: 'count', arguments: { resource: 'orders' } });
       expect(result.isError).toBe(true);
-      expect((result.content as { text: string }[])[0]!.text).toMatch(/Authentication failed \(401\)/);
+      expect((result.content as { text: string }[])[0]!.text).toMatch(
+        /Authentication failed \(401\)/,
+      );
     } finally {
       await wrong.close();
     }
