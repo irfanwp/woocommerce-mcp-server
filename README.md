@@ -44,7 +44,7 @@ typed output schema.
 | `search_orders`    | Orders by status, date range, customer, product or text; paginated                           |
 | `get_order`        | One order: totals, line items, location, payment method, customer note and order notes       |
 | `search_customers` | Registered customers by name or email                                                        |
-| `count`            | "How many…?" for products, orders or customers, with one small request                     |
+| `count`            | "How many…?" for products, orders or customers, with one small request                       |
 | `sales_summary`    | Revenue, orders, items, average order value for a period, compared with the previous period  |
 | `top_sellers`      | Best-selling products for a period                                                           |
 | `low_stock_report` | Items under the store's low-stock threshold, and items out of stock (variations included)    |
@@ -105,7 +105,7 @@ npx @modelcontextprotocol/inspector \
 | `WOO_USERNAME`, `WOO_APP_PASSWORD`        |          | Alternative: a WordPress application password                             |
 | `WOO_MCP_SHOW_PII`                        | `false`  | `true` shows customer names, emails, phones and street addresses unmasked |
 | `WOO_MCP_TIMEOUT_MS`                      | `15000`  | Per-request timeout                                                       |
-| `WOO_MCP_MAX_PER_PAGE`                    | `50`     | Largest page size a tool may request (1–100)                            |
+| `WOO_MCP_MAX_PER_PAGE`                    | `50`     | Largest page size a tool may request (1–100)                              |
 
 ## Safety model
 
