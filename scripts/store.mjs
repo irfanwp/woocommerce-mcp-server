@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Starts a throwaway local WooCommerce store with WordPress Playground.
  *

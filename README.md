@@ -1,4 +1,4 @@
-﻿# woocommerce-mcp-server
+# woocommerce-mcp-server
 
 [![CI](https://github.com/irfanwp/woocommerce-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/irfanwp/woocommerce-mcp-server/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -44,7 +44,7 @@ typed output schema.
 | `search_orders`    | Orders by status, date range, customer, product or text; paginated                           |
 | `get_order`        | One order: totals, line items, location, payment method, customer note and order notes       |
 | `search_customers` | Registered customers by name or email                                                        |
-| `count`            | "How manyâ€¦?" for products, orders or customers, with one small request                     |
+| `count`            | "How many…?" for products, orders or customers, with one small request                     |
 | `sales_summary`    | Revenue, orders, items, average order value for a period, compared with the previous period  |
 | `top_sellers`      | Best-selling products for a period                                                           |
 | `low_stock_report` | Items under the store's low-stock threshold, and items out of stock (variations included)    |
@@ -56,7 +56,7 @@ is switched off.
 
 You need Node.js 22 or later and a WooCommerce store.
 
-1. In WordPress, go to **WooCommerce â†’ Settings â†’ Advanced â†’ REST API â†’ Add key**, choose a user and
+1. In WordPress, go to **WooCommerce → Settings → Advanced → REST API → Add key**, choose a user and
    set **Permissions: Read**. Copy the consumer key and secret.
 2. Add the server to your MCP client.
 
@@ -105,7 +105,7 @@ npx @modelcontextprotocol/inspector \
 | `WOO_USERNAME`, `WOO_APP_PASSWORD`        |          | Alternative: a WordPress application password                             |
 | `WOO_MCP_SHOW_PII`                        | `false`  | `true` shows customer names, emails, phones and street addresses unmasked |
 | `WOO_MCP_TIMEOUT_MS`                      | `15000`  | Per-request timeout                                                       |
-| `WOO_MCP_MAX_PER_PAGE`                    | `50`     | Largest page size a tool may request (1â€“100)                            |
+| `WOO_MCP_MAX_PER_PAGE`                    | `50`     | Largest page size a tool may request (1–100)                            |
 
 ## Safety model
 
@@ -124,7 +124,7 @@ npx @modelcontextprotocol/inspector \
 - **Limits.** Page sizes and report date ranges are capped; requests time out; 429 and 5xx responses are
   retried with backoff; a rate limit stops a looping assistant from hammering the store.
 - **Clear errors.** Failures come back as readable tool results ("Authentication failed (401). Check
-  WOO_CONSUMER_KEYâ€¦") instead of stack traces.
+  WOO_CONSUMER_KEY…") instead of stack traces.
 - **stdout is reserved for MCP.** Logs go to stderr only.
 
 See [docs/architecture.md](docs/architecture.md) for how a request flows through the server.
@@ -164,4 +164,4 @@ and runs the end-to-end tests against it.
 
 ## License
 
-[MIT](LICENSE) Â© 2026 Muhammed Irfan N
+[MIT](LICENSE) © 2026 Muhammed Irfan N

@@ -1,4 +1,4 @@
-﻿import { McpServer } from '@modelcontextprotocol/server';
+import { McpServer } from '@modelcontextprotocol/server';
 import type { Config } from './config.js';
 import { portable } from './schema.js';
 import { registerCustomerTools } from './tools/customers.js';

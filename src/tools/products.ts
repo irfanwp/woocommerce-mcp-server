@@ -1,4 +1,4 @@
-﻿import type { McpServer } from '@modelcontextprotocol/server';
+import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import type { WooCategory, WooProduct, WooVariation } from '../woo/types.js';
 import { WooError } from '../woo/errors.js';
