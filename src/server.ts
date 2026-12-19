@@ -1,5 +1,6 @@
-import { McpServer } from '@modelcontextprotocol/server';
+﻿import { McpServer } from '@modelcontextprotocol/server';
 import type { Config } from './config.js';
+import { portable } from './schema.js';
 import { registerCustomerTools } from './tools/customers.js';
 import { registerOrderTools } from './tools/orders.js';
 import { registerProductTools } from './tools/products.js';
@@ -28,6 +29,7 @@ export function createServer(config: Config, deps: ServerDeps = {}): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     { instructions: INSTRUCTIONS },
   );
+  usePortableSchemas(server);
   const toolDeps = { client, config };
   registerStoreTools(server, toolDeps);
   registerProductTools(server, toolDeps);
@@ -35,4 +37,24 @@ export function createServer(config: Config, deps: ServerDeps = {}): McpServer {
   registerCustomerTools(server, toolDeps);
   registerReportTools(server, toolDeps);
   return server;
+}
+
+/** Publishes every tool's input and output schema in the portable form (see schema.ts). */
+function usePortableSchemas(server: McpServer): void {
+  type ToolSchemas = { inputSchema?: object; outputSchema?: object };
+  const register = server.registerTool.bind(server) as unknown as (
+    name: string,
+    config: ToolSchemas,
+    callback: unknown,
+  ) => unknown;
+  server.registerTool = ((name: string, config: ToolSchemas, callback: unknown) =>
+    register(
+      name,
+      {
+        ...config,
+        inputSchema: config.inputSchema && portable(config.inputSchema),
+        outputSchema: config.outputSchema && portable(config.outputSchema),
+      },
+      callback,
+    )) as unknown as McpServer['registerTool'];
 }

@@ -50,6 +50,19 @@ describe('tool list', () => {
   });
 });
 
+describe('schema portability', () => {
+  it('publishes no type arrays and no open-ended values', async () => {
+    const h = await open();
+    const { tools } = await h.client.listTools();
+    const text = JSON.stringify(tools);
+    expect(text).not.toMatch(/"type":\[/);
+    expect(text).not.toMatch(/"additionalProperties":\{\}/);
+    const getProduct = tools.find((t) => t.name === 'get_product')!;
+    const product = (getProduct.outputSchema as any).properties.product.properties;
+    expect(product.sale_price.anyOf).toEqual([{ type: 'number' }, { type: 'null' }]);
+  });
+});
+
 describe('store_overview', () => {
   it('combines site, settings, version and totals', async () => {
     const h = await open();

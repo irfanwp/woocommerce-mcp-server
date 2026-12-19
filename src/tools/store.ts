@@ -101,7 +101,9 @@ export function registerStoreTools(server: McpServer, { client }: ToolDeps): voi
       outputSchema: z.object({
         resource: z.string(),
         count: z.number(),
-        filters: z.record(z.string(), z.unknown()),
+        filters: z
+          .record(z.string(), z.string())
+          .describe('The query parameters sent to the store, as text.'),
       }),
       annotations: { title: 'Count records', ...readOnly },
     },
@@ -130,7 +132,11 @@ export function registerStoreTools(server: McpServer, { client }: ToolDeps): voi
         return {
           resource: args.resource,
           count: total ?? data.length,
-          filters: compact(filters as Record<string, unknown>),
+          filters: Object.fromEntries(
+            Object.entries(filters)
+              .filter(([, value]) => value !== undefined)
+              .map(([key, value]) => [key, String(value)]),
+          ),
         };
       }),
   );
